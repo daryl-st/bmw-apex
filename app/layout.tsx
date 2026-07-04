@@ -15,9 +15,9 @@ const syne = Syne({
 })
 
 export const metadata: Metadata = {
-  title: 'BMW Vision Apex — Concept Reveal',
+  title: 'BMW XM 2023 — Experience',
   description:
-    'A premium cinematic web experience showcasing the fictional BMW Vision Apex concept car.',
+    'A premium cinematic web experience showcasing the BMW XM 2023 — M Hybrid V8 performance in Cape York Green Metallic.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

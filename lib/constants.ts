@@ -8,43 +8,50 @@ export const COLORS = {
 } as const
 
 export const METRICS = [
-  { label: '0–100 km/h', value: 2.9, suffix: 's', decimals: 1 },
-  { label: 'Top Speed', value: 320, suffix: ' km/h', decimals: 0 },
-  { label: 'Horsepower', value: 750, suffix: ' HP', decimals: 0 },
-  { label: 'Range', value: 620, suffix: ' km', decimals: 0 },
+  { label: '0–100 km/h', value: 4.4, suffix: 's', decimals: 1 },
+  { label: 'Top Speed', value: 270, suffix: ' km/h', decimals: 0 },
+  { label: 'Horsepower', value: 653, suffix: ' HP', decimals: 0 },
+  { label: 'Electric Range', value: 88, suffix: ' km', decimals: 0 },
 ] as const
 
 export const TECH_FEATURES = [
   {
-    title: 'Neural Drive',
-    description: 'Predictive AI adapts handling and comfort to every road surface in real time.',
+    title: 'BMW Operating System 8',
+    description:
+      'Curved display integration puts navigation, media, and vehicle settings within natural reach.',
   },
   {
-    title: 'Holo Interface',
-    description: 'Augmented windshield projection keeps eyes on the horizon, not the dashboard.',
+    title: 'M Hybrid V8',
+    description:
+      'A 4.4-litre V8 paired with electric drive delivers instant torque and sustained M performance.',
   },
   {
-    title: 'Apex Shield',
-    description: 'Self-healing nano-coating preserves the signature finish through every season.',
+    title: 'M xDrive',
+    description:
+      'Intelligent all-wheel drive distributes power with precision for confidence in every condition.',
   },
   {
-    title: 'Quantum Link',
-    description: 'Vehicle-to-grid intelligence optimizes energy flow across your entire ecosystem.',
+    title: 'BMW Live Cockpit Professional',
+    description:
+      'Augmented navigation and voice control keep focus on the road ahead, not the screen.',
   },
 ] as const
 
 export const ENGINEERING_CALLOUTS = [
   {
-    title: 'Carbon Core',
-    description: 'Ultra-light monocoque chassis engineered for rigidity without compromise.',
+    title: 'M Hybrid System',
+    description:
+      'Plug-in hybrid architecture balances 653 HP output with everyday electric usability.',
   },
   {
-    title: 'Aero Blade',
-    description: 'Active rear diffuser channels airflow for maximum downforce at speed.',
+    title: 'Cape York Green Metallic',
+    description:
+      'Signature XM paint finish with gold accents and red highlights — sculpted for presence.',
   },
   {
-    title: 'Solid-State Power',
-    description: 'Next-generation battery architecture delivers range without the weight penalty.',
+    title: 'Adaptive M Suspension',
+    description:
+      'Continuously adjusted damping delivers comfort on the boulevard, precision on the apex.',
   },
 ] as const
 
@@ -56,9 +63,17 @@ export const NAV_LINKS = [
 ] as const
 
 export const FOOTER_LINKS = {
-  contact: 'mailto:hello@bmw-apex.dev',
+  contact: 'mailto:hello@bmw-xm.dev',
   github: 'https://github.com',
   linkedin: 'https://linkedin.com',
+} as const
+
+export const MODEL_CREDIT = {
+  title: 'BMW XM - 2023',
+  author: 'Unn Tech',
+  url: 'https://skfb.ly/oKs9w',
+  license: 'http://creativecommons.org/licenses/by/4.0/',
+  licenseName: 'CC BY 4.0',
 } as const
 
 export const GALLERY_PRESETS = ['front', 'side', 'rear', 'top'] as const

@@ -23,12 +23,12 @@ export function ExteriorSection() {
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
-          Sculpted by Air
+          Cape York Green
         </motion.h2>
         <motion.p variants={fadeUp} className="mt-6 text-base leading-relaxed text-silver">
-          Every surface of the Vision Apex is shaped by aerodynamic intent. Flowing body lines
-          channel air with precision, while the signature paint finish captures light like liquid
-          metal in motion.
+          Bold XM proportions meet Cape York Green Metallic — a finish that shifts from deep
+          emerald to liquid gold under showroom light. Red accents and gold trim define every
+          angle of BMW&apos;s most expressive M model.
         </motion.p>
       </motion.div>
     </section>

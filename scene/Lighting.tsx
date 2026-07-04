@@ -19,8 +19,7 @@ export function Lighting() {
         penumbra={0.8}
         intensity={spotIntensity}
         color="#ffffff"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
+        castShadow={false}
       />
       <spotLight
         position={[-6, 8, -4]}

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "optimize-model": "gltf-transform optimize \"bmw-xm-2023/source/BMW XM - 2023 .glb\" public/models/bmw-xm-2023.glb --compress draco --join false --flatten false --simplify false --texture-compress webp"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.6",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19.0.4",
     "@types/three": "^0.175.0",
     "eslint": "^9.24.0",
+    "@gltf-transform/cli": "^4.1.3",
     "eslint-config-next": "^15.2.4",
     "tailwindcss": "^4.1.3",
     "typescript": "^5.8.3"

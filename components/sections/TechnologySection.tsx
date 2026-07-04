@@ -25,7 +25,7 @@ export function TechnologySection() {
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
-          Connected Intelligence
+          Connected Performance
         </motion.h2>
         <div className="relative mt-8 space-y-4">
           {TECH_FEATURES.map((feature, i) => (

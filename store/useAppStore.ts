@@ -28,7 +28,7 @@ export const useAppStore = create<AppState>((set) => ({
   isNightMode: false,
   wireframeMode: false,
   reducedMotion: false,
-  isLowEnd: false,
+  isLowEnd: true,
   setScrollProgress: (scrollProgress, activeSection) =>
     set({ scrollProgress, activeSection, galleryOverride: false, galleryPreset: null }),
   setGalleryPreset: (galleryPreset) => set({ galleryPreset, galleryOverride: true }),

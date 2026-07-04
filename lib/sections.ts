@@ -1,4 +1,5 @@
 import type { GalleryPreset } from './constants'
+import { CAR_LOOK_AT } from '@/models/carConfig'
 
 export type SectionId =
   | 'hero'
@@ -28,13 +29,16 @@ export interface SectionConfig {
   energetic?: boolean
 }
 
+const LOOK = CAR_LOOK_AT
+const LOOK_INTERIOR: [number, number, number] = [0, 1.15, 0]
+
 export const SECTIONS: SectionConfig[] = [
   {
     id: 'hero',
     label: 'Hero',
     progressStart: 0,
     progressEnd: 0.125,
-    camera: { position: [5, 2.2, 6], lookAt: [0, 0.4, 0], fov: 45 },
+    camera: { position: [5.5, 2.2, 6.5], lookAt: LOOK, fov: 45 },
     allowOrbit: true,
   },
   {
@@ -42,7 +46,7 @@ export const SECTIONS: SectionConfig[] = [
     label: 'Exterior',
     progressStart: 0.125,
     progressEnd: 0.25,
-    camera: { position: [3.5, 1.2, 4], lookAt: [0.2, 0.5, 0], fov: 42 },
+    camera: { position: [4, 1.3, 5], lookAt: LOOK, fov: 42 },
     carRotation: 0.35,
   },
   {
@@ -50,7 +54,7 @@ export const SECTIONS: SectionConfig[] = [
     label: 'Performance',
     progressStart: 0.25,
     progressEnd: 0.375,
-    camera: { position: [-4, 1.8, -3], lookAt: [0, 0.5, 0], fov: 44 },
+    camera: { position: [-4.5, 1.9, -3.5], lookAt: LOOK, fov: 44 },
     energetic: true,
   },
   {
@@ -58,7 +62,7 @@ export const SECTIONS: SectionConfig[] = [
     label: 'Interior',
     progressStart: 0.375,
     progressEnd: 0.5,
-    camera: { position: [0.5, 1.4, 2.8], lookAt: [0, 1, -0.2], fov: 40 },
+    camera: { position: [0.6, 1.5, 7], lookAt: LOOK_INTERIOR, fov: 40 },
     allowOrbit: true,
   },
   {
@@ -66,43 +70,43 @@ export const SECTIONS: SectionConfig[] = [
     label: 'Technology',
     progressStart: 0.5,
     progressEnd: 0.625,
-    camera: { position: [4, 2.5, 2], lookAt: [0, 1.2, 0], fov: 46 },
+    camera: { position: [4.5, 2.4, 2.5], lookAt: [0, 1.2, 0], fov: 46 },
   },
   {
     id: 'engineering',
     label: 'Engineering',
     progressStart: 0.625,
     progressEnd: 0.75,
-    camera: { position: [-3, 2, 4], lookAt: [0, 0.6, 0], fov: 43 },
+    camera: { position: [-3.5, 2, 4.5], lookAt: LOOK, fov: 43 },
   },
   {
     id: 'gallery',
     label: 'Gallery',
     progressStart: 0.75,
     progressEnd: 0.875,
-    camera: { position: [6, 2, 0], lookAt: [0, 0.4, 0], fov: 42 },
+    camera: { position: [6.5, 2, 0.5], lookAt: LOOK, fov: 42 },
   },
   {
     id: 'showcase',
     label: 'Showcase',
     progressStart: 0.875,
     progressEnd: 0.95,
-    camera: { position: [7, 2.5, 0], lookAt: [0, 0.5, 0], fov: 48 },
+    camera: { position: [7.5, 2.5, 0], lookAt: LOOK, fov: 48 },
   },
   {
     id: 'footer',
     label: 'Footer',
     progressStart: 0.95,
     progressEnd: 1,
-    camera: { position: [7, 2.5, 0], lookAt: [0, 0.5, 0], fov: 48 },
+    camera: { position: [7.5, 2.5, 0], lookAt: LOOK, fov: 48 },
   },
 ]
 
 export const GALLERY_CAMERA_PRESETS: Record<GalleryPreset, CameraKeyframe> = {
-  front: { position: [0, 1.2, 6], lookAt: [0, 0.4, 0], fov: 42 },
-  side: { position: [7, 1.5, 0], lookAt: [0, 0.4, 0], fov: 40 },
-  rear: { position: [0, 1.4, -6], lookAt: [0, 0.4, 0], fov: 42 },
-  top: { position: [0, 8, 0.1], lookAt: [0, 0, 0], fov: 45 },
+  front: { position: [0, 1.2, 6.5], lookAt: LOOK, fov: 42 },
+  side: { position: [7, 1.5, 0], lookAt: LOOK, fov: 40 },
+  rear: { position: [0, 1.4, -6.5], lookAt: LOOK, fov: 42 },
+  top: { position: [0, 8, 0.1], lookAt: LOOK, fov: 45 },
 }
 
 export function getSectionByProgress(progress: number): SectionConfig {

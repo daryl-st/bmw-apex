@@ -20,16 +20,16 @@ export function HeroSection() {
           variants={fadeUp}
           className="mb-4 text-xs uppercase tracking-[0.35em] text-bmw-blue"
         >
-          Concept Reveal
+          2023 Model Year
         </motion.p>
         <motion.h1
           variants={fadeUp}
           className="font-display text-5xl font-light leading-none tracking-tight text-white md:text-7xl lg:text-8xl"
         >
-          BMW Vision Apex
+          BMW XM
         </motion.h1>
         <motion.p variants={fadeUp} className="mt-6 text-xl font-light text-silver md:text-2xl">
-          Redefining Motion
+          Power. Unleashed.
         </motion.p>
         <motion.button
           variants={fadeUp}

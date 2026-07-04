@@ -19,17 +19,17 @@ export function ShowcaseSection() {
           variants={fadeUp}
           className="font-display text-6xl font-light tracking-tight text-white md:text-8xl lg:text-9xl"
         >
-          BMW Vision Apex
+          BMW XM
         </motion.h2>
         <motion.p
           variants={fadeUp}
           className="mt-6 font-display text-2xl font-light text-bmw-blue md:text-3xl"
         >
-          The Future Arrives.
+          The Future of M.
         </motion.p>
         <motion.p variants={fadeUp} className="mx-auto mt-8 max-w-md text-sm text-silver">
-          A vision of what driving becomes when engineering, design, and intelligence converge
-          into a single, unforgettable form.
+          The first standalone M car since the M1. A plug-in hybrid SUV that redefines what
+          performance luxury means in the modern era.
         </motion.p>
       </motion.div>
     </section>

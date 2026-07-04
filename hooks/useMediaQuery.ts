@@ -26,7 +26,7 @@ export function useIsMobile() {
 
 export function useIsLowEndDevice() {
   const isMobile = useIsMobile()
-  const [isLowEnd, setIsLowEnd] = useState(false)
+  const [isLowEnd, setIsLowEnd] = useState(true)
 
   useEffect(() => {
     const cores = navigator.hardwareConcurrency ?? 4

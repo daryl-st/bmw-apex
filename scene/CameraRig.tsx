@@ -10,8 +10,11 @@ import {
   isOrbitAllowed,
   isShowcaseSection,
 } from '@/lib/sections'
+import { CAR_LOOK_AT } from '@/models/carConfig'
 import { damp } from '@/lib/easing'
 import { useAppStore } from '@/store/useAppStore'
+
+const DEFAULT_LOOK_AT = new THREE.Vector3(...CAR_LOOK_AT)
 
 export function CameraRig() {
   const { camera } = useThree()
@@ -20,8 +23,8 @@ export function CameraRig() {
   const galleryOverride = useAppStore((s) => s.galleryOverride)
   const reducedMotion = useAppStore((s) => s.reducedMotion)
 
-  const lookAtRef = useRef(new THREE.Vector3(0, 0.4, 0))
-  const targetPosRef = useRef(new THREE.Vector3(5, 2.2, 6))
+  const lookAtRef = useRef(new THREE.Vector3(...CAR_LOOK_AT))
+  const targetPosRef = useRef(new THREE.Vector3(5.5, 2.2, 6.5))
   const orbitEnabled = isOrbitAllowed(scrollProgress) && !galleryOverride
 
   useFrame((_, delta) => {
@@ -33,11 +36,11 @@ export function CameraRig() {
 
     if (isShowcaseSection(scrollProgress) && !galleryOverride) {
       const angle = scrollProgress * Math.PI * 4
-      const radius = 7
+      const radius = 7.5
       keyframe = {
         ...keyframe,
         position: [Math.sin(angle) * radius, 2.5, Math.cos(angle) * radius],
-        lookAt: [0, 0.5, 0],
+        lookAt: CAR_LOOK_AT,
       }
     }
 
@@ -67,7 +70,7 @@ export function CameraRig() {
       maxPolarAngle={Math.PI / 2.1}
       minAzimuthAngle={-Math.PI / 6}
       maxAzimuthAngle={Math.PI / 6}
-      target={[0, 0.4, 0]}
+      target={DEFAULT_LOOK_AT}
     />
   )
 }

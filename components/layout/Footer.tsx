@@ -1,4 +1,4 @@
-import { FOOTER_LINKS } from '@/lib/constants'
+import { FOOTER_LINKS, MODEL_CREDIT } from '@/lib/constants'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -32,8 +32,29 @@ export function Footer() {
           LinkedIn
         </a>
       </div>
+      <p className="max-w-lg text-xs leading-relaxed text-white/40">
+        &quot;{MODEL_CREDIT.title}&quot; (
+        <a
+          href={MODEL_CREDIT.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline transition-colors hover:text-white/60"
+        >
+          {MODEL_CREDIT.url}
+        </a>
+        ) by {MODEL_CREDIT.author} is licensed under{' '}
+        <a
+          href={MODEL_CREDIT.license}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline transition-colors hover:text-white/60"
+        >
+          {MODEL_CREDIT.licenseName}
+        </a>
+        .
+      </p>
       <p className="text-xs text-white/30">
-        &copy; {year} BMW Vision Apex. Concept experience.
+        &copy; {year} BMW XM Experience. Interactive showcase.
       </p>
     </footer>
   )

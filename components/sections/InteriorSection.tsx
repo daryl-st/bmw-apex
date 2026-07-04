@@ -23,12 +23,12 @@ export function InteriorSection() {
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
-          The Cockpit of Tomorrow
+          Luxury Redefined
         </motion.h2>
         <motion.p variants={fadeUp} className="mt-6 text-base leading-relaxed text-silver">
-          Step inside a sanctuary of ambient light and tactile precision. The steering wheel
-          anchors a driver-focused cockpit where every control responds before you ask. Drag to
-          inspect the details.
+          A curved display anchors a cockpit crafted for the driver. Premium materials, ambient
+          lighting, and intuitive controls create a sanctuary of performance luxury. Drag to
+          inspect every detail.
         </motion.p>
       </motion.div>
     </section>

@@ -27,4 +27,10 @@ out
 
 # Agent Files
 SPECIFICATION.md
+
+# Raw model source (optimized copy lives in public/models/)
+bmw-xm-2023/
+public/models/bmw-xm-2023-raw.glb
+public/models/bmw-xm-2023-temp.glb
+public/models/.bmw-temp.glb
 FILE.md

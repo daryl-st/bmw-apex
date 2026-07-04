@@ -25,7 +25,7 @@ export function PerformanceSection() {
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
-          Pure Velocity
+          M Hybrid V8
         </motion.h2>
         <motion.div
           variants={fadeUp}

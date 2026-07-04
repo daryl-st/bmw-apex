@@ -2,16 +2,13 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   transpilePackages: ['three'],
+  experimental: {
+    optimizePackageImports: ['@react-three/drei', 'framer-motion'],
+  },
   async headers() {
     return [
       {
         source: '/models/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/hdri/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],

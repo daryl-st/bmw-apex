@@ -1,104 +1,106 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
+import { Float, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { getCarRotation, isEngineeringSection } from '@/lib/sections'
-import { PLACEHOLDER_HEADLIGHT_OFFSETS, PLACEHOLDER_WHEEL_OFFSETS } from '@/models/carConfig'
+import { prepareCarRoot } from '@/lib/normalizeModel'
+import {
+  CAR_MODEL_PATH,
+  GLASS_MATERIALS,
+  HEADLIGHT_MATERIALS,
+  PAINT_MATERIAL,
+  WHEEL_MATERIALS,
+  WHEEL_SPIN_SPEED,
+} from '@/models/carConfig'
 import { useAppStore } from '@/store/useAppStore'
 
-function Wheel({ position }: { position: [number, number, number] }) {
-  const ref = useRef<THREE.Group>(null)
+function matchesMaterial(
+  material: THREE.Material | THREE.Material[],
+  names: readonly string[],
+): boolean {
+  const mat = Array.isArray(material) ? material[0] : material
+  return mat?.name ? names.includes(mat.name) : false
+}
+
+function isPBRMaterial(mat: THREE.Material): mat is THREE.MeshStandardMaterial {
+  return 'metalness' in mat && 'roughness' in mat
+}
+
+function enhanceMaterials(root: THREE.Object3D) {
+  root.traverse((child) => {
+    if (!(child instanceof THREE.Mesh)) return
+
+    child.frustumCulled = true
+    child.castShadow = false
+    child.receiveShadow = false
+
+    const materials = Array.isArray(child.material) ? child.material : [child.material]
+
+    materials.forEach((mat) => {
+      if (!isPBRMaterial(mat)) return
+
+      if (mat.name === PAINT_MATERIAL) {
+        mat.envMapIntensity = 1.2
+      }
+
+      if (matchesMaterial(mat, HEADLIGHT_MATERIALS)) {
+        mat.emissive = new THREE.Color('#fff8f0')
+        mat.emissiveIntensity = 1.5
+        mat.toneMapped = false
+      }
+
+      if (matchesMaterial(mat, GLASS_MATERIALS)) {
+        mat.transparent = true
+        mat.depthWrite = false
+      }
+    })
+  })
+}
+
+function collectWheelMeshes(root: THREE.Object3D): THREE.Object3D[] {
+  const wheels: THREE.Object3D[] = []
+  root.traverse((child) => {
+    if (child instanceof THREE.Mesh && matchesMaterial(child.material, WHEEL_MATERIALS)) {
+      wheels.push(child)
+    }
+  })
+  return wheels
+}
+
+function CarModel({ wireframe }: { wireframe: boolean }) {
+  const { scene: loadedScene } = useGLTF(CAR_MODEL_PATH, true)
+  const wheelRefs = useRef<THREE.Object3D[]>([])
+
+  const carRoot = useMemo(() => {
+    const root = prepareCarRoot(loadedScene)
+    enhanceMaterials(root)
+    wheelRefs.current = collectWheelMeshes(root)
+    return root
+  }, [loadedScene])
+
+  useEffect(() => {
+    carRoot.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return
+      const isGlass = matchesMaterial(child.material, GLASS_MATERIALS)
+      const materials = Array.isArray(child.material) ? child.material : [child.material]
+
+      materials.forEach((mat) => {
+        if (isPBRMaterial(mat) && !isGlass) {
+          mat.wireframe = wireframe
+        }
+      })
+    })
+  }, [carRoot, wireframe])
 
   useFrame((_, delta) => {
-    if (ref.current) ref.current.rotation.x += delta * 3
+    wheelRefs.current.forEach((wheel) => {
+      wheel.rotation.z += delta * WHEEL_SPIN_SPEED
+    })
   })
 
-  return (
-    <group ref={ref} position={position}>
-      <mesh castShadow rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.32, 0.32, 0.22, 24]} />
-        <meshStandardMaterial color="#111111" metalness={0.9} roughness={0.3} />
-      </mesh>
-      <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.18, 0.18, 0.24, 16]} />
-        <meshStandardMaterial color="#888888" metalness={1} roughness={0.15} />
-      </mesh>
-    </group>
-  )
-}
-
-function Headlight({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      <mesh>
-        <boxGeometry args={[0.25, 0.12, 0.08]} />
-        <meshStandardMaterial
-          color="#ffffff"
-          emissive="#1c69d4"
-          emissiveIntensity={2}
-          toneMapped={false}
-        />
-      </mesh>
-      <pointLight intensity={0.6} color="#1c69d4" distance={3} />
-    </group>
-  )
-}
-
-function PlaceholderCarBody({ wireframe }: { wireframe: boolean }) {
-  const bodyMaterial = (
-    <meshStandardMaterial
-      color="#0d1117"
-      metalness={0.95}
-      roughness={0.12}
-      wireframe={wireframe}
-    />
-  )
-
-  return (
-    <group>
-      {/* Lower body */}
-      <mesh castShadow receiveShadow position={[0, 0.45, 0]}>
-        <boxGeometry args={[1.7, 0.35, 4.2]} />
-        {bodyMaterial}
-      </mesh>
-      {/* Cabin */}
-      <mesh castShadow position={[0, 0.85, -0.2]}>
-        <boxGeometry args={[1.4, 0.5, 2.2]} />
-        {bodyMaterial}
-      </mesh>
-      {/* Hood slope */}
-      <mesh castShadow position={[0, 0.62, 1.3]} rotation={[0.25, 0, 0]}>
-        <boxGeometry args={[1.6, 0.12, 1.4]} />
-        {bodyMaterial}
-      </mesh>
-      {/* Rear deck */}
-      <mesh castShadow position={[0, 0.58, -1.5]} rotation={[-0.15, 0, 0]}>
-        <boxGeometry args={[1.65, 0.1, 1.1]} />
-        {bodyMaterial}
-      </mesh>
-      {/* Accent line */}
-      <mesh position={[0.86, 0.55, 0]}>
-        <boxGeometry args={[0.02, 0.04, 3.8]} />
-        <meshStandardMaterial color="#1c69d4" emissive="#1c69d4" emissiveIntensity={0.5} />
-      </mesh>
-      <mesh position={[-0.86, 0.55, 0]}>
-        <boxGeometry args={[0.02, 0.04, 3.8]} />
-        <meshStandardMaterial color="#1c69d4" emissive="#1c69d4" emissiveIntensity={0.5} />
-      </mesh>
-      {/* Steering wheel hint (interior) */}
-      <mesh position={[0.35, 0.82, 0.5]} rotation={[0.4, 0, -0.3]}>
-        <torusGeometry args={[0.14, 0.025, 8, 24]} />
-        <meshStandardMaterial color="#222222" metalness={0.8} roughness={0.2} wireframe={wireframe} />
-      </mesh>
-      {/* Grille */}
-      <mesh position={[0, 0.48, 2.11]}>
-        <boxGeometry args={[1.0, 0.2, 0.05]} />
-        <meshStandardMaterial color="#1c69d4" metalness={0.9} roughness={0.1} />
-      </mesh>
-    </group>
-  )
+  return <primitive object={carRoot} />
 }
 
 export function Car() {
@@ -120,22 +122,19 @@ export function Car() {
         1 - Math.exp(-3 * delta),
       )
       if (activeSection === 'hero') {
-        groupRef.current.rotation.y += delta * 0.08
+        groupRef.current.rotation.y += delta * 0.04
       }
     }
   })
 
   return (
-    <Float speed={1.2} rotationIntensity={0.05} floatIntensity={0.15} enabled={!reducedMotion}>
-      <group ref={groupRef} position={[0, 0, 0]}>
-        <PlaceholderCarBody wireframe={showWireframe} />
-        {PLACEHOLDER_WHEEL_OFFSETS.map((pos, i) => (
-          <Wheel key={i} position={pos} />
-        ))}
-        {PLACEHOLDER_HEADLIGHT_OFFSETS.map((pos, i) => (
-          <Headlight key={i} position={pos} />
-        ))}
+    <Float speed={0.6} rotationIntensity={0.015} floatIntensity={0.06} enabled={!reducedMotion}>
+      <group ref={groupRef}>
+        <CarModel wireframe={showWireframe} />
+        <pointLight position={[0, 1.5, 3]} intensity={0.4} color="#fff8f0" distance={8} />
       </group>
     </Float>
   )
 }
+
+useGLTF.preload(CAR_MODEL_PATH, true)

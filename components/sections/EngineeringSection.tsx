@@ -30,7 +30,7 @@ export function EngineeringSection() {
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
-          Built Beyond Limits
+          Built for M
         </motion.h2>
         <motion.div variants={fadeUp} className="mt-8 space-y-6">
           {ENGINEERING_CALLOUTS.map((callout, i) => (

@@ -2,7 +2,7 @@
 
 import { Suspense, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Loader, Preload } from '@react-three/drei'
+import { Loader } from '@react-three/drei'
 import { Lighting } from './Lighting'
 import { ShowroomEnvironment } from './Environment'
 import { CameraRig } from './CameraRig'
@@ -18,28 +18,33 @@ function SceneContent() {
   return (
     <>
       <color attach="background" args={['#050505']} />
-      <fog attach="fog" args={['#050505', 12, 28]} />
+      <fog attach="fog" args={['#050505', 14, 32]} />
       <Lighting />
       <ShowroomEnvironment />
       <CameraRig />
       <Car />
-      <TechParticles />
-      <ShowcaseParticles />
+      {!isLowEnd && <TechParticles />}
+      {!isLowEnd && <ShowcaseParticles />}
       {!isLowEnd && <PostProcessing />}
-      <Preload all />
     </>
   )
 }
 
 export function SceneCanvas() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const isLowEnd = useAppStore((s) => s.isLowEnd)
 
   return (
     <div ref={containerRef} className="fixed inset-0 z-0">
       <Canvas
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-        camera={{ position: [5, 2.2, 6], fov: 45, near: 0.1, far: 100 }}
+        dpr={[1, isLowEnd ? 1 : 1.25]}
+        gl={{
+          antialias: !isLowEnd,
+          alpha: false,
+          powerPreference: 'high-performance',
+          stencil: false,
+        }}
+        camera={{ position: [5.5, 2.2, 6.5], fov: 45, near: 0.1, far: 80 }}
       >
         <Suspense fallback={null}>
           <SceneContent />
