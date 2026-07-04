@@ -42,12 +42,12 @@ function enhanceMaterials(root: THREE.Object3D) {
       if (!isPBRMaterial(mat)) return
 
       if (mat.name === PAINT_MATERIAL) {
-        mat.envMapIntensity = 1.2
+        mat.envMapIntensity = 1.8
       }
 
       if (matchesMaterial(mat, HEADLIGHT_MATERIALS)) {
         mat.emissive = new THREE.Color('#fff8f0')
-        mat.emissiveIntensity = 1.5
+        mat.emissiveIntensity = 2.0
         mat.toneMapped = false
       }
 
@@ -103,7 +103,7 @@ function CarModel({ wireframe }: { wireframe: boolean }) {
   return <primitive object={carRoot} />
 }
 
-export function Car() {
+export function Car({ enableFloat = false }: { enableFloat?: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
   const scrollProgress = useAppStore((s) => s.scrollProgress)
   const wireframeMode = useAppStore((s) => s.wireframeMode)
@@ -127,14 +127,22 @@ export function Car() {
     }
   })
 
-  return (
-    <Float speed={0.6} rotationIntensity={0.015} floatIntensity={0.06} enabled={!reducedMotion}>
-      <group ref={groupRef}>
-        <CarModel wireframe={showWireframe} />
-        <pointLight position={[0, 1.5, 3]} intensity={0.4} color="#fff8f0" distance={8} />
-      </group>
-    </Float>
+  const car = (
+    <group ref={groupRef}>
+      <CarModel wireframe={showWireframe} />
+      <pointLight position={[0, 1.5, 3]} intensity={0.9} color="#fff8f0" distance={8} />
+    </group>
   )
+
+  if (enableFloat && !reducedMotion) {
+    return (
+      <Float speed={0.6} rotationIntensity={0.015} floatIntensity={0.06}>
+        {car}
+      </Float>
+    )
+  }
+
+  return car
 }
 
 useGLTF.preload(CAR_MODEL_PATH, true)

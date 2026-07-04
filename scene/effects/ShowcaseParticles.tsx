@@ -12,7 +12,7 @@ export function ShowcaseParticles() {
 
   return (
     <Sparkles
-      count={80}
+      count={50}
       scale={[14, 6, 14]}
       size={3}
       speed={0.2}

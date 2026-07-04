@@ -1,4 +1,4 @@
-import * as THREE from 'three'
+import { Group, Box3, Vector3 } from 'three'
 import {
   CAR_LOOK_AT,
   CAR_OFFSET,
@@ -15,12 +15,12 @@ const JUNK_NODE_NAMES = new Set([
   'image_1',
 ])
 
-/**
- * Extract the car subtree, normalize scale, center on origin, and ground at Y=0.
- */
-export function prepareCarRoot(source: THREE.Object3D): THREE.Group {
-  const pivot = new THREE.Group()
-  const body = new THREE.Group()
+const _size = new Vector3()
+const _center = new Vector3()
+
+export function prepareCarRoot(source: Group): Group {
+  const pivot = new Group()
+  const body = new Group()
   const modelNode = source.getObjectByName(MODEL_ROOT_NAME)
 
   if (modelNode) {
@@ -35,14 +35,15 @@ export function prepareCarRoot(source: THREE.Object3D): THREE.Group {
 
   body.updateMatrixWorld(true)
 
-  const box = new THREE.Box3().setFromObject(body)
-  const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1
+  const box = new Box3().setFromObject(body)
+  box.getSize(_size)
+  const maxDim = Math.max(_size.x, _size.y, _size.z) || 1
   body.scale.setScalar(CAR_TARGET_SIZE / maxDim)
   body.updateMatrixWorld(true)
 
-  const fitted = new THREE.Box3().setFromObject(body)
-  const center = fitted.getCenter(new THREE.Vector3())
-  body.position.set(-center.x, -fitted.min.y, -center.z)
+  const fitted = new Box3().setFromObject(body)
+  fitted.getCenter(_center)
+  body.position.set(-_center.x, -fitted.min.y, -_center.z)
 
   pivot.add(body)
   pivot.rotation.y = CAR_ROTATION_Y

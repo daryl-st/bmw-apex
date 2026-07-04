@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from '@/lib/motion'
 import type { ReactNode } from 'react'
 
 interface GlassCardProps {
@@ -11,7 +11,7 @@ interface GlassCardProps {
 
 export function GlassCard({ children, className = '', delay = 0 }: GlassCardProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10%' }}
@@ -19,6 +19,6 @@ export function GlassCard({ children, className = '', delay = 0 }: GlassCardProp
       className={`rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-md ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

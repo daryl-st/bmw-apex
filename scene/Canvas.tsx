@@ -1,41 +1,20 @@
 'use client'
 
-import { Suspense, useRef } from 'react'
+import { Suspense } from 'react'
+import dynamic from 'next/dynamic'
 import { Canvas } from '@react-three/fiber'
-import { Loader } from '@react-three/drei'
-import { Lighting } from './Lighting'
-import { ShowroomEnvironment } from './Environment'
-import { CameraRig } from './CameraRig'
-import { Car } from './Car'
-import { PostProcessing } from './PostProcessing'
-import { ShowcaseParticles } from './effects/ShowcaseParticles'
-import { TechParticles } from './effects/TechParticles'
 import { useAppStore } from '@/store/useAppStore'
+import { SceneLoader } from '@/components/ui/SceneLoader'
 
-function SceneContent() {
-  const isLowEnd = useAppStore((s) => s.isLowEnd)
-
-  return (
-    <>
-      <color attach="background" args={['#050505']} />
-      <fog attach="fog" args={['#050505', 14, 32]} />
-      <Lighting />
-      <ShowroomEnvironment />
-      <CameraRig />
-      <Car />
-      {!isLowEnd && <TechParticles />}
-      {!isLowEnd && <ShowcaseParticles />}
-      {!isLowEnd && <PostProcessing />}
-    </>
-  )
-}
+const SceneContent = dynamic(() => import('./SceneContent').then((m) => m.SceneContent), {
+  ssr: false,
+})
 
 export function SceneCanvas() {
-  const containerRef = useRef<HTMLDivElement>(null)
   const isLowEnd = useAppStore((s) => s.isLowEnd)
 
   return (
-    <div ref={containerRef} className="fixed inset-0 z-0">
+    <div className="fixed inset-0 z-0">
       <Canvas
         dpr={[1, isLowEnd ? 1 : 1.25]}
         gl={{
@@ -43,19 +22,15 @@ export function SceneCanvas() {
           alpha: false,
           powerPreference: 'high-performance',
           stencil: false,
+          depth: true,
         }}
         camera={{ position: [5.5, 2.2, 6.5], fov: 45, near: 0.1, far: 80 }}
       >
         <Suspense fallback={null}>
           <SceneContent />
+          <SceneLoader />
         </Suspense>
       </Canvas>
-      <Loader
-        containerStyles={{ background: '#050505' }}
-        innerStyles={{ background: '#1c69d4', width: 200 }}
-        barStyles={{ background: '#1c69d4' }}
-        dataStyles={{ color: '#ffffff', fontFamily: 'var(--font-body)' }}
-      />
     </div>
   )
 }

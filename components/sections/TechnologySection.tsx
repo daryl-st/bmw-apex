@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from '@/lib/motion'
 import { TECH_FEATURES } from '@/lib/constants'
 import { fadeUp, staggerContainer } from '@/lib/motion'
 import { GlassCard } from '@/components/ui/GlassCard'
@@ -11,22 +11,22 @@ export function TechnologySection() {
       data-section="technology"
       className="relative z-10 flex min-h-screen items-center px-6 md:px-12"
     >
-      <motion.div
+      <m.div
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-20%' }}
         className="ml-auto w-full max-w-lg"
       >
-        <motion.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
+        <m.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
           Intelligent Technology
-        </motion.p>
-        <motion.h2
+        </m.p>
+        <m.h2
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
           Connected Performance
-        </motion.h2>
+        </m.h2>
         <div className="relative mt-8 space-y-4">
           {TECH_FEATURES.map((feature, i) => (
             <GlassCard key={feature.title} delay={i * 0.1}>
@@ -39,7 +39,7 @@ export function TechnologySection() {
             aria-hidden="true"
           />
         </div>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

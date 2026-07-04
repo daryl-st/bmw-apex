@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from '@/lib/motion'
 import { fadeUp, staggerContainer } from '@/lib/motion'
 import { scrollToSection } from '@/hooks/useScrollProgress'
 
@@ -10,28 +10,28 @@ export function HeroSection() {
       data-section="hero"
       className="relative z-10 flex min-h-screen flex-col justify-end px-6 pb-24 md:px-12 md:pb-32"
     >
-      <motion.div
+      <m.div
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
         className="max-w-2xl"
       >
-        <motion.p
+        <m.p
           variants={fadeUp}
           className="mb-4 text-xs uppercase tracking-[0.35em] text-bmw-blue"
         >
           2023 Model Year
-        </motion.p>
-        <motion.h1
+        </m.p>
+        <m.h1
           variants={fadeUp}
           className="font-display text-5xl font-light leading-none tracking-tight text-white md:text-7xl lg:text-8xl"
         >
           BMW XM
-        </motion.h1>
-        <motion.p variants={fadeUp} className="mt-6 text-xl font-light text-silver md:text-2xl">
+        </m.h1>
+        <m.p variants={fadeUp} className="mt-6 text-xl font-light text-silver md:text-2xl">
           Power. Unleashed.
-        </motion.p>
-        <motion.button
+        </m.p>
+        <m.button
           variants={fadeUp}
           type="button"
           onClick={() => scrollToSection('exterior')}
@@ -41,8 +41,8 @@ export function HeroSection() {
           <span aria-hidden="true" className="text-bmw-blue">
             ↓
           </span>
-        </motion.button>
-      </motion.div>
+        </m.button>
+      </m.div>
     </section>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from '@/lib/motion'
 import { ENGINEERING_CALLOUTS } from '@/lib/constants'
 import { fadeUp, staggerContainer } from '@/lib/motion'
 import { useAppStore } from '@/store/useAppStore'
@@ -14,7 +14,7 @@ export function EngineeringSection() {
       data-section="engineering"
       className="relative z-10 flex min-h-screen items-center px-6 md:px-12"
     >
-      <motion.div
+      <m.div
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
@@ -23,18 +23,18 @@ export function EngineeringSection() {
         onViewportLeave={() => setWireframeMode(false)}
         className="w-full max-w-xl"
       >
-        <motion.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
+        <m.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
           Engineering
-        </motion.p>
-        <motion.h2
+        </m.p>
+        <m.h2
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
           Built for M
-        </motion.h2>
-        <motion.div variants={fadeUp} className="mt-8 space-y-6">
+        </m.h2>
+        <m.div variants={fadeUp} className="mt-8 space-y-6">
           {ENGINEERING_CALLOUTS.map((callout, i) => (
-            <motion.div
+            <m.div
               key={callout.title}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -44,19 +44,19 @@ export function EngineeringSection() {
             >
               <h3 className="font-display text-lg text-white">{callout.title}</h3>
               <p className="mt-1 text-sm text-silver">{callout.description}</p>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
         {wireframeMode && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="mt-6 text-xs uppercase tracking-[0.2em] text-bmw-blue/70"
           >
             Wireframe overlay active
-          </motion.p>
+          </m.p>
         )}
-      </motion.div>
+      </m.div>
     </section>
   )
 }

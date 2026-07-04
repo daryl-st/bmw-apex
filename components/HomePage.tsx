@@ -1,17 +1,11 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { LazyMotion, domAnimation } from '@/lib/motion'
 import { Navbar } from '@/components/layout/Navbar'
 import { SectionIndicators } from '@/components/layout/SectionIndicators'
 import { Footer } from '@/components/layout/Footer'
 import { HeroSection } from '@/components/sections/HeroSection'
-import { ExteriorSection } from '@/components/sections/ExteriorSection'
-import { PerformanceSection } from '@/components/sections/PerformanceSection'
-import { InteriorSection } from '@/components/sections/InteriorSection'
-import { TechnologySection } from '@/components/sections/TechnologySection'
-import { EngineeringSection } from '@/components/sections/EngineeringSection'
-import { GallerySection } from '@/components/sections/GallerySection'
-import { ShowcaseSection } from '@/components/sections/ShowcaseSection'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { usePrefersReducedMotion, useIsLowEndDevice } from '@/hooks/useMediaQuery'
 import { useAppStore } from '@/store/useAppStore'
@@ -25,6 +19,28 @@ const SceneCanvas = dynamic(() => import('@/scene/Canvas').then((m) => m.SceneCa
     </div>
   ),
 })
+
+const ExteriorSection = dynamic(() =>
+  import('@/components/sections/ExteriorSection').then((m) => m.ExteriorSection),
+)
+const PerformanceSection = dynamic(() =>
+  import('@/components/sections/PerformanceSection').then((m) => m.PerformanceSection),
+)
+const InteriorSection = dynamic(() =>
+  import('@/components/sections/InteriorSection').then((m) => m.InteriorSection),
+)
+const TechnologySection = dynamic(() =>
+  import('@/components/sections/TechnologySection').then((m) => m.TechnologySection),
+)
+const EngineeringSection = dynamic(() =>
+  import('@/components/sections/EngineeringSection').then((m) => m.EngineeringSection),
+)
+const GallerySection = dynamic(() =>
+  import('@/components/sections/GallerySection').then((m) => m.GallerySection),
+)
+const ShowcaseSection = dynamic(() =>
+  import('@/components/sections/ShowcaseSection').then((m) => m.ShowcaseSection),
+)
 
 function AppEffects() {
   useScrollProgress()
@@ -43,7 +59,7 @@ function AppEffects() {
 
 export function HomePage() {
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       <AppEffects />
       <SceneCanvas />
       <Navbar />
@@ -59,6 +75,6 @@ export function HomePage() {
         <ShowcaseSection />
         <Footer />
       </main>
-    </>
+    </LazyMotion>
   )
 }

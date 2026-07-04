@@ -11,7 +11,7 @@ export function TechParticles() {
 
   return (
     <Sparkles
-      count={40}
+      count={24}
       scale={[8, 4, 8]}
       size={2}
       speed={0.3}

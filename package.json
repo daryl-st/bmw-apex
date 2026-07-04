@@ -3,11 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "optimize-model": "gltf-transform optimize \"bmw-xm-2023/source/BMW XM - 2023 .glb\" public/models/bmw-xm-2023.glb --compress draco --join false --flatten false --simplify false --texture-compress webp"
+    "lint": "eslint . --max-warnings 0",
+    "optimize-model": "gltf-transform optimize \"bmw-xm-2023/source/BMW XM - 2023 .glb\" public/models/bmw-xm-2023.glb --compress draco --join false --flatten false --simplify true --simplify-ratio 0.75 --texture-compress webp"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.6",

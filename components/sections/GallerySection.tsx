@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from '@/lib/motion'
 import { GALLERY_PRESETS } from '@/lib/constants'
 import { fadeUp, staggerContainer } from '@/lib/motion'
 import { CameraButton } from '@/components/ui/CameraButton'
@@ -24,23 +24,23 @@ export function GallerySection() {
       data-section="gallery"
       className="relative z-10 flex min-h-screen items-end px-6 pb-24 md:items-center md:px-12 md:pb-0"
     >
-      <motion.div
+      <m.div
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-20%' }}
         className="w-full"
       >
-        <motion.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
+        <m.p variants={fadeUp} className="text-xs uppercase tracking-[0.3em] text-bmw-blue">
           Gallery
-        </motion.p>
-        <motion.h2
+        </m.p>
+        <m.h2
           variants={fadeUp}
           className="mt-4 font-display text-4xl font-light text-white md:text-5xl"
         >
           Every Angle
-        </motion.h2>
-        <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
+        </m.h2>
+        <m.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
           {GALLERY_PRESETS.map((preset) => (
             <CameraButton
               key={preset}
@@ -50,8 +50,8 @@ export function GallerySection() {
               onClick={setGalleryPreset}
             />
           ))}
-        </motion.div>
-        <motion.button
+        </m.div>
+        <m.button
           variants={fadeUp}
           type="button"
           onClick={toggleNightMode}
@@ -59,8 +59,8 @@ export function GallerySection() {
           aria-pressed={isNightMode}
         >
           {isNightMode ? 'Day Mode' : 'Night Mode'}
-        </motion.button>
-      </motion.div>
+        </m.button>
+      </m.div>
     </section>
   )
 }

@@ -1,5 +1,7 @@
 import type { Variants } from 'framer-motion'
 
+export { LazyMotion, domAnimation, m } from 'framer-motion'
+
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 32 },
   visible: {

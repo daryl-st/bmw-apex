@@ -26,12 +26,13 @@ export function useIsMobile() {
 
 export function useIsLowEndDevice() {
   const isMobile = useIsMobile()
-  const [isLowEnd, setIsLowEnd] = useState(true)
+  const [isLowEnd, setIsLowEnd] = useState(false)
 
   useEffect(() => {
     const cores = navigator.hardwareConcurrency ?? 4
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4
-    setIsLowEnd(isMobile || cores <= 4 || memory <= 4)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setIsLowEnd(isMobile || prefersReduced || cores <= 4 || memory <= 4)
   }, [isMobile])
 
   return isLowEnd
